@@ -1,10 +1,20 @@
 .SILENT:
 .ONESHELL:
-.PHONY: setup_dev lint type_check test test_coverage test_integration validate quick_validate help
+.PHONY: setup setup_dev lint type_check test test_coverage test_integration validate quick_validate help
 .DEFAULT_GOAL := help
 
-setup_dev:  ## Install all dev dependencies
-	pip install uv==0.13.7 -q  # same uv as CI (ci.yaml setup-uv version)
+# pip may install uv to ~/.local/bin, which a fresh shell may not have on PATH.
+setup setup_dev: export PATH := $(HOME)/.local/bin:$(PATH)
+
+setup: setup_dev  ## Standard setup entry point (polyforge host convention): uv if missing, then uv sync
+
+setup_dev:  ## Install all dev dependencies (uv if missing, then all groups)
+	set -e
+	if command -v uv > /dev/null 2>&1; then
+		echo "uv already installed: $$(uv --version)"
+	else
+		pip install uv==0.13.7 -q  # same uv as CI (ci.yaml setup-uv version)
+	fi
 	uv sync --all-groups
 
 lint:  ## Format and lint with ruff
