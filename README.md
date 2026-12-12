@@ -44,7 +44,7 @@ print(f"tools: {result.tool_calls}")
 ### Development
 
 ```bash
-make setup_dev     # Install deps (uv + all groups)
+make setup             # Install deps (uv if missing + all groups)
 make test              # Unit tests (54 tests, 95% coverage)
 make test_integration  # Integration tests (7 tests, real claude -p)
 make validate          # lint + type_check + test_coverage

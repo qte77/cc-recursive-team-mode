@@ -17,6 +17,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - TDD test suite: 54 unit + 7 integration tests, 95% coverage
 - Hypothesis property tests for model field invariants
 - Project scaffold: pyproject.toml, Makefile, devcontainer, GitHub templates
+- `make setup` (runs `setup_dev`), the standard entry point of the polyforge host convention. This repo is not in the polyforge host's `config/repos.conf`, so run it by hand after cloning
 - LICENSE.md (MIT), SECURITY.md
 - `RunProfile` enum: `PLAIN` (bare CC) vs `ENHANCED` (with .claude/ config)
 - `skip_permissions` field (default True) — passes `--dangerously-skip-permissions`
@@ -39,8 +40,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Devcontainer Node feature pinned to `"version": "24"` (was the feature default, `lts`), so the dev environment matches the Node 24 estate target.
-
+- `setup_dev` runs `pip install uv` only when uv is missing, and stops if that install fails
+  (`set -e`). Before, it ran `pip install uv` on every call, which may not work on an externally
+  managed Python
 - Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000` and
   `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `50` ([env vars](https://code.claude.com/docs/en/env-vars))
 - Spawn-depth guard follow-ups from the #24 review: `max_depth` is capped at 999,999,999 (the
@@ -60,3 +62,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - CI caches uv's downloads through `astral-sh/setup-uv` (its default cache); `make setup_dev` installs the
   same uv as CI (`uv==0.13.7`), and the CodeQL job drops `actions: read`, which a public repo does not need.
 - Profile PLAIN no longer uses `--config-dir` or `--bare` — profile distinction is caller-controlled via working directory content
+
+### Removed
+
+- `.devcontainer/`: the polyforge host devcontainer replaces it. A Codespace opened on this repo
+  alone now uses GitHub's default image and runs no setup. Not carried over: the Python 3.13 image
+  and Node 24 feature, `UV_LINK_MODE=copy` and the Python extensions (host devcontainer items),
+  `python.defaultInterpreterPath` and `makefile.configureOnOpen`
