@@ -9,3 +9,8 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    groups:
+      # init, autobuild and analyze must move together; split bumps fail `analyze`
+      codeql-action:
+        patterns:
+          - "github/codeql-action*"
