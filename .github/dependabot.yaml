@@ -4,13 +4,14 @@ updates:
   - package-ecosystem: "pip"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
+    groups:
+      python-deps:
+        patterns: ["*"]
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
-      interval: "weekly"
+      interval: "monthly"
     groups:
-      # init, autobuild and analyze must move together; split bumps fail `analyze`
-      codeql-action:
-        patterns:
-          - "github/codeql-action*"
+      github-actions:
+        patterns: ["*"]
