@@ -71,3 +71,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   alone now uses GitHub's default image and runs no setup. Not carried over: the Python 3.13 image
   and Node 24 feature, `UV_LINK_MODE=copy` and the Python extensions (host devcontainer items),
   `python.defaultInterpreterPath` and `makefile.configureOnOpen`
+
+### Fixed
+
+- `Makefile`: recipes run with `.SHELLFLAGS := -ec`. Under `.ONESHELL` make checked only a recipe's last
+  command, so `make lint` passed when `ruff format` failed but `ruff check --fix` did not; now the
+  first failing command stops the recipe (qte77/qte77#262)

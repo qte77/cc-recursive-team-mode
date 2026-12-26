@@ -1,5 +1,6 @@
 .SILENT:
 .ONESHELL:
+.SHELLFLAGS := -ec
 .PHONY: setup setup_dev lint type_check test test_coverage test_integration validate quick_validate help
 .DEFAULT_GOAL := help
 
