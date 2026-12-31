@@ -40,6 +40,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `.claude/settings.json` no longer sets `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`:
+  with the user-level `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` it made
+  compaction fire at about 100K tokens
 - `.github/dependabot.yaml`: version updates once a month instead of once a week, one grouped PR for the Python
   dependencies and one for GitHub Actions, major versions included
 - `setup_dev` runs `pip install uv` only when uv is missing, and stops if that install fails
