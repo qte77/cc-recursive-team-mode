@@ -40,16 +40,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- `.claude/settings.json` no longer sets `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE`:
-  with the user-level `CLAUDE_CODE_AUTO_COMPACT_WINDOW=200000` it made
-  compaction fire at about 100K tokens
 - `.github/dependabot.yaml`: version updates once a month instead of once a week, one grouped PR for the Python
   dependencies and one for GitHub Actions, major versions included
 - `setup_dev` runs `pip install uv` only when uv is missing, and stops if that install fails
   (`set -e`). Before, it ran `pip install uv` on every call, which may not work on an externally
   managed Python
-- Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000` and
-  `CLAUDE_AUTOCOMPACT_PCT_OVERRIDE` to `50` ([env vars](https://code.claude.com/docs/en/env-vars))
+- Claude Code `.claude/settings.json` sets `BASH_MAX_OUTPUT_LENGTH` to `15000`
+  ([env vars](https://code.claude.com/docs/en/env-vars))
 - Spawn-depth guard follow-ups from the #24 review: `max_depth` is capped at 999,999,999 (the
   1-9 digit rule children apply to `CC_MAX_DEPTH`), the script refuses `--max-depth ""` instead of
   treating it as no flag, and its error messages name the malformed input without echoing the
